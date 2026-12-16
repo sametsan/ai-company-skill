@@ -1,0 +1,5 @@
+{
+  "version": "1.1",
+  "coding": "Write a TypeScript function that retrieves all items from a paginated REST API using fetch and async/await. Each response contains an items array and an optional nextPage URL. Include TypeScript interfaces, pagination, HTTP status checks, and error handling. Return only the TypeScript code without explanations.",
+  "general": "Explain the differences between a relational database and a document database. Give three use cases for each and a concise comparison. Return your answer in English."
+}

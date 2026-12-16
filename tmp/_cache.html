@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Embedotive — Otomotiv / Yazılım / Donanım Mühendisliği</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#11161A;
+    --panel:#171E23;
+    --panel-2:#1C242A;
+    --line:#2B353C;
+    --line-soft:#222B31;
+    --text:#E8EDEF;
+    --text-dim:#93A2AA;
+    --text-faint:#5E6E76;
+    --copper:#C98A4B;
+    --copper-bright:#E2A96A;
+    --signal:#5FD3C4;
+    --max:1180px;
+    --sans: 'IBM Plex Sans', sans-serif;
+    --mono: 'IBM Plex Mono', monospace;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:var(--sans);
+    line-height:1.5;
+    -webkit-font-smoothing:antialiased;
+  }
+  body{
+    background-image:
+      linear-gradient(var(--line-soft) 1px, transparent 1px),
+      linear-gradient(90deg, var(--line-soft) 1px, transparent 1px);
+    background-size: 64px 64px;
+    background-position: -1px -1px;
+  }
+  a{color:inherit; text-decoration:none;}
+  img{max-width:100%; display:block;}
+  .wrap{max-width:var(--max); margin:0 auto; padding:0 28px;}
+
+  .frame{position:relative; border:1px solid var(--line); background:var(--panel);}
+  .frame::before, .frame::after{
+    content:""; position:absolute; width:10px; height:10px;
+    border-color:var(--copper); border-style:solid; opacity:.85;
+  }
+  .frame::before{ top:-1px; left:-1px; border-width:1px 0 0 1px; }
+  .frame::after{ bottom:-1px; right:-1px; border-width:0 1px 1px 0; }
+
+  header{
+    position:sticky; top:0; z-index:50;
+    background:rgba(17,22,26,.88);
+    backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav{
+    display:flex; align-items:center; justify-content:space-between;
+    padding:18px 28px;
+    max-width:var(--max); margin:0 auto;
+    gap:20px;
+  }
+  .logo{
+    font-family:var(--mono); font-size:15px; letter-spacing:.02em;
+    display:flex; align-items:center; gap:8px; flex-shrink:0;
+  }
+  .logo .dot{width:7px; height:7px; background:var(--signal); border-radius:50%;
+    box-shadow:0 0 6px 1px var(--signal);}
+  .logo b{font-weight:600; color:var(--text);}
+  .logo span{color:var(--text-faint);}
+  nav.links{display:flex; gap:28px; flex:1; justify-content:center;}
+  nav.links a{
+    font-size:14px; color:var(--text-dim); transition:color .15s;
+    border-bottom:1px solid transparent; padding-bottom:2px;
+  }
+  nav.links a:hover{color:var(--text); border-color:var(--copper);}
+  .nav-right{display:flex; align-items:center; gap:18px; flex-shrink:0;}
+  .lang-switch{
+    display:flex; align-items:center; gap:2px; font-family:var(--mono); font-size:12px;
+    border:1px solid var(--line);
+  }
+  .lang-switch a{
+    padding:7px 10px; color:var(--text-faint); transition:color .15s, background .15s;
+  }
+  .lang-switch a.active{ background:var(--copper); color:var(--bg); }
+  .lang-switch a:not(.active):hover{ color:var(--text); }
+  .nav-cta{
+    font-family:var(--mono); font-size:13px; color:var(--bg);
+    background:var(--copper); padding:9px 16px; border:1px solid var(--copper);
+    transition:background .15s, color .15s; white-space:nowrap;
+  }
+  .nav-cta:hover{background:transparent; color:var(--copper);}
+
+  .hero{padding:96px 0 72px; border-bottom:1px solid var(--line);}
+  .hero-grid{display:grid; grid-template-columns:1.15fr .85fr; gap:56px; align-items:center;}
+  .eyebrow{
+    font-family:var(--mono); font-size:12px; color:var(--signal);
+    letter-spacing:.04em; display:flex; align-items:center; gap:10px; margin-bottom:22px;
+  }
+  .eyebrow .rule{width:28px; height:1px; background:var(--signal); display:inline-block;}
+  h1{font-size:clamp(32px, 4.2vw, 52px); font-weight:600; line-height:1.12; letter-spacing:-.01em; max-width:17ch;}
+  h1 .accent{color:var(--copper);}
+  .hero-sub{margin-top:24px; color:var(--text-dim); font-size:17px; max-width:52ch; line-height:1.6;}
+  .hero-points{margin-top:32px; display:flex; flex-direction:column; gap:12px;}
+  .hero-points li{list-style:none; display:flex; gap:12px; font-size:14.5px; color:var(--text-dim);}
+  .hero-points li::before{content:"›"; color:var(--copper); font-family:var(--mono); font-weight:600;}
+  .hero-ctas{display:flex; gap:14px; margin-top:38px; flex-wrap:wrap;}
+  .btn-primary{
+    font-family:var(--mono); font-size:13.5px; background:var(--copper); color:var(--bg);
+    padding:13px 22px; border:1px solid var(--copper); transition:opacity .15s;
+  }
+  .btn-primary:hover{opacity:.85;}
+  .btn-ghost{
+    font-family:var(--mono); font-size:13.5px; color:var(--text);
+    padding:13px 22px; border:1px solid var(--line); transition:border-color .15s;
+  }
+  .btn-ghost:hover{border-color:var(--copper);}
+
+  .schematic{aspect-ratio:1/1; width:100%;}
+
+  .stats{border-bottom:1px solid var(--line);}
+  .stats-grid{display:grid; grid-template-columns:repeat(3,1fr);}
+  .stat{padding:36px 28px; border-right:1px solid var(--line); text-align:left;}
+  .stat:last-child{border-right:none;}
+  .stat .num{font-family:var(--mono); font-size:36px; color:var(--copper); font-weight:500;}
+  .stat .lbl{margin-top:6px; font-size:13.5px; color:var(--text-dim);}
+
+  section{padding:88px 0;}
+  .sec-head{
+    display:flex; justify-content:space-between; align-items:flex-end;
+    gap:24px; margin-bottom:48px; border-bottom:1px solid var(--line); padding-bottom:24px;
+  }
+  .sec-tag{font-family:var(--mono); font-size:12px; color:var(--text-faint);}
+  .sec-title{font-size:28px; font-weight:600; margin-top:8px;}
+  .sec-desc{color:var(--text-dim); font-size:14.5px; max-width:38ch; text-align:right;}
+
+  .proj-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:1px; background:var(--line); border:1px solid var(--line);}
+  .proj-card{background:var(--panel); padding:32px 28px; position:relative;}
+  .proj-card .tag{font-family:var(--mono); font-size:11.5px; color:var(--signal); margin-bottom:16px; display:block;}
+  .proj-card h3{font-size:19px; font-weight:600; margin-bottom:14px;}
+  .proj-card p{color:var(--text-dim); font-size:14px; line-height:1.65;}
+
+  .svc-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:1px; background:var(--line); border:1px solid var(--line);}
+  .svc-card{background:var(--panel); padding:26px 24px;}
+  .svc-card h4{font-size:15.5px; font-weight:600; margin-bottom:10px; display:flex; align-items:baseline; gap:8px;}
+  .svc-card h4 .idx{font-family:var(--mono); font-size:11px; color:var(--text-faint);}
+  .svc-card p{color:var(--text-dim); font-size:13.3px; line-height:1.6;}
+
+  .ref-row{display:flex; align-items:center; gap:56px; flex-wrap:wrap; padding:40px 0;}
+  .ref-row img{height:60px; width:auto; filter:grayscale(1) brightness(1.5) opacity(.72); transition:filter .2s;background: #fff;border:5px solid #FFF}
+  .ref-row img:hover{filter:grayscale(0) brightness(1) opacity(1);}
+
+  .contact{border-top:1px solid var(--line); border-bottom:1px solid var(--line); background:var(--panel);}
+  .contact-inner{padding:80px 28px; display:grid; grid-template-columns:1.2fr .8fr; gap:48px; align-items:center;}
+  .contact h2{font-size:clamp(24px,3vw,34px); font-weight:600; max-width:18ch; line-height:1.25;}
+  .contact p.lede{margin-top:16px; color:var(--text-dim); font-size:15px; max-width:46ch;}
+  .contact-list{display:flex; flex-direction:column; gap:14px;}
+  .contact-list .row{display:flex; justify-content:space-between; border-bottom:1px solid var(--line); padding-bottom:12px; font-size:14.5px;}
+  .contact-list .row span:first-child{color:var(--text-faint); font-family:var(--mono); font-size:12px;}
+  .contact-list .row a, .contact-list .row span:last-child{color:var(--text);}
+  .contact-list .row a:hover{color:var(--copper);}
+
+  footer{padding:40px 0;}
+  .footer-inner{display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;}
+  footer .fl{font-family:var(--mono); font-size:12px; color:var(--text-faint);}
+
+  @media (max-width:860px){
+    .hero-grid{grid-template-columns:1fr;}
+    .hero-visual{order:-1; max-width:280px; margin:0 auto;}
+    .stats-grid{grid-template-columns:1fr;}
+    .stat{border-right:none; border-bottom:1px solid var(--line);}
+    .stat:last-child{border-bottom:none;}
+    .proj-grid, .svc-grid{grid-template-columns:1fr;}
+    .sec-head{flex-direction:column; align-items:flex-start;}
+    .sec-desc{text-align:left;}
+    .contact-inner{grid-template-columns:1fr;}
+    nav.links{display:none;}
+    .nav-cta{display:none;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="nav">
+    <div class="logo"><img src="images/icon2.ico" width=25px><b>EMBEDOTIVE</b><span class="dot"></span><span>/  auto · sw · hw</span></div>
+    <nav class="links">
+      <a href="#projects">Projeler</a>
+      <a href="#services">Hizmetler</a>
+      <a href="#references">Referanslar</a>
+      <a href="#contact">İletişim</a>
+    </nav>
+    <div class="nav-right">
+      <div class="lang-switch">
+        <a href="?lang=tr" class="active">TR</a>
+        <a href="?lang=en" class="">EN</a>
+      </div>
+      <a class="nav-cta" href="mailto:info@embedotive.com">İletişime Geç</a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <div class="eyebrow"><span class="rule"></span>OTOMOTİV · GÖMÜLÜ SİSTEMLER · DONANIM</div>
+        <h1>Ürününüzü fikirden seri üretime <span class="accent">tek ekiple</span> taşıyoruz</h1>
+        <p class="hero-sub">Donanım, gömülü yazılım, bulut ve mobil uzmanlığını birleştirerek otomotiv ve endüstriyel firmaların ürünlerini kalite ve uyumluluktan ödün vermeden daha hızlı pazara çıkarmasına yardımcı oluyoruz.</p>
+        <ul class="hero-points">
+          <li>48 saat içinde hızlı teknik değerlendirme</li>
+          <li>Günlük süreçte doğrudan destek veren sorumlu kişi</li>
+          <li>Bütçe kapılarınıza uyumlu, kilometre taşı bazlı teslimat modeli</li>
+        </ul>
+        <div class="hero-ctas">
+          <a class="btn-primary" href="mailto:info@embedotive.com">Projenizi Anlatın</a>
+          <a class="btn-ghost" href="#services">Hizmetleri İncele</a>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <svg class="schematic" viewBox="0 0 400 400" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="1" y="1" width="398" height="398" stroke="#2B353C"/>
+          <circle cx="200" cy="200" r="46" stroke="#C98A4B" stroke-width="1.4"/>
+          <rect x="176" y="176" width="48" height="48" stroke="#E8EDEF" stroke-width="1.2"/>
+          <g stroke="#2B353C" stroke-width="1.2">
+            <path d="M200 154 V60"/>
+            <path d="M200 246 V340"/>
+            <path d="M154 200 H60"/>
+            <path d="M246 200 H340"/>
+            <path d="M172 172 L110 110"/>
+            <path d="M228 172 L290 110"/>
+            <path d="M172 228 L110 290"/>
+            <path d="M228 228 L290 290"/>
+          </g>
+          <g fill="#5FD3C4">
+            <circle cx="200" cy="60" r="3.5"/>
+            <circle cx="200" cy="340" r="3.5"/>
+            <circle cx="60" cy="200" r="3.5"/>
+            <circle cx="340" cy="200" r="3.5"/>
+          </g>
+          <g fill="#C98A4B">
+            <circle cx="110" cy="110" r="3"/>
+            <circle cx="290" cy="110" r="3"/>
+            <circle cx="110" cy="290" r="3"/>
+            <circle cx="290" cy="290" r="3"/>
+          </g>
+          <g stroke="#2B353C" stroke-width="1">
+            <path d="M40 40 H100 M40 40 V100"/>
+            <path d="M360 40 H300 M360 40 V100"/>
+            <path d="M40 360 H100 M40 360 V300"/>
+            <path d="M360 360 H300 M360 360 V300"/>
+          </g>
+          <text x="200" y="205" text-anchor="middle" font-family="IBM Plex Mono" font-size="11" fill="#93A2AA">MCU</text>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <section class="stats">
+    <div class="wrap stats-grid">
+      <div class="stat"><div class="num">10 Yıl</div><div class="lbl">ortalama mühendislik deneyimi</div></div>
+      <div class="stat"><div class="num">3 Alan</div><div class="lbl">Otomotiv, Yapay Zeka, IoT</div></div>
+      <div class="stat"><div class="num">Global</div><div class="lbl">Avrupa / Kanada operasyonları</div></div>
+    </div>
+  </section>
+
+  <section id="projects">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <div class="sec-tag">ÇALIŞMA ALANLARI</div>
+          <div class="sec-title">Projeler</div>
+        </div>
+        <p class="sec-desc">Otomotiv elektroniğinden görüntü işlemeye, saha telemetrisine kadar uçtan uca mühendislik.</p>
+      </div>
+      <div class="proj-grid">
+        <div class="proj-card">
+          <span class="tag">01 · AUTOMOTIVE</span>
+          <h3>Otomotiv Elektroniği</h3>
+          <p>AVAS ECU, Secure Gateway, ETG, SCU, GSU, RCU, Steer-by-Wire, OBD-II tooling, EV haberleşme modülleri ve diagnostik arayüzleri.</p>
+        </div>
+        <div class="proj-card">
+          <span class="tag">02 · AI / VISION</span>
+          <h3>Yapay Zeka ve Görüntü İşleme</h3>
+          <p>İnsan tespiti, insan tanımlama ve nesne tespiti üzerine kurulu görüntü işleme sistemleri.</p>
+        </div>
+        <div class="proj-card">
+          <span class="tag">03 · IOT</span>
+          <h3>Nesnelerin İnterneti</h3>
+          <p>Telemetri, varlık takibi, uzaktan izleme ve kontrol sistemleri — kesintisiz çalışma ve güvenlik odaklı tasarlanır.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="services">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <div class="sec-tag">NE YAPIYORUZ</div>
+          <div class="sec-title">Hizmetler</div>
+        </div>
+        <p class="sec-desc">Donanımdan sertifikasyona, tasarımdan test sahasına kadar tüm üretim döngüsü.</p>
+      </div>
+      <div class="svc-grid">
+        <div class="svc-card"><h4><span class="idx">/01</span>Donanım ve Üretim</h4><p>PCB tasarımı, mekanik gövde, DFM ve sağlam üretim için tedarikçi koordinasyonu.</p></div>
+        <div class="svc-card"><h4><span class="idx">/02</span>Yazılım</h4><p>Firmware, OTA, CAN-Bus, Autosar, Bootloader, Bootmanager, sürücü geliştirme, MCU porting.</p></div>
+        <div class="svc-card"><h4><span class="idx">/03</span>Otomotiv Siber Güvenliği</h4><p>Secure Boot, kod imzalama, anahtar yönetimi ve güvenli erişim mekanizmaları.</p></div>
+        <div class="svc-card"><h4><span class="idx">/04</span>Diagnostik</h4><p>ISO 14229 ve UDS implementasyonu, diagnostik araç geliştirme.</p></div>
+        <div class="svc-card"><h4><span class="idx">/05</span>Test ve Uyumluluk</h4><p>Diagnostik testler, birim testleri, MISRA C uyumluluğu, fonksiyonel testler.</p></div>
+        <div class="svc-card"><h4><span class="idx">/06</span>Nesnelerin İnterneti</h4><p>Varlık takibi, görüntü işleme ve nesne tespiti içeren uçtan uca IoT çözümleri.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="references">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <div class="sec-tag">BİRLİKTE ÇALIŞTIKLARIMIZ</div>
+          <div class="sec-title">Referanslar</div>
+        </div>
+      </div>
+      <div class="ref-row">
+        <img src="https://embedotive.com/images/fujikura.png" alt="Fujikura">
+        <img src="https://embedotive.com/images/redearge.png" alt="Redearge">
+      </div>
+    </div>
+  </section>
+
+  <section class="contact" id="contact">
+    <div class="wrap contact-inner">
+      <div>
+        <h2>Bir sonraki ürününüz için güvenilir bir partnere mi ihtiyacınız var?</h2>
+        <p class="lede">Yol haritanızı paylaşın; ekip yapısı, zaman çizelgesi ve kritik teknik kararları içeren uygulanabilir bir plan sunalım.</p>
+        <div class="hero-ctas" style="margin-top:32px;">
+          <a class="btn-primary" href="mailto:info@embedotive.com">E-posta Gönder</a>
+          <a class="btn-ghost" href="https://wa.me/embedotive" target="_blank" rel="noopener">WhatsApp&#039;tan Yazın</a>
+        </div>
+      </div>
+      <div class="contact-list">
+        <div class="row"><span>E-MAIL</span><a href="mailto:info@embedotive.com">info@embedotive.com</a></div>
+        <div class="row"><span>WHATSAPP</span><a href="https://wa.me/sametsan88" target="_blank" rel="noopener">embedotive</a></div>
+        <div class="row"><span>KONUM</span><span>Gölcük / Kocaeli / Türkiye</span></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap footer-inner">
+    <span class="fl">© 2026 Embedotive. Tüm hakları saklıdır.</span>
+    <span class="fl">Otomotiv · Yapay Zeka · IoT mühendisliği</span>
+  </div>
+</footer>
+
+</body>
+</html>

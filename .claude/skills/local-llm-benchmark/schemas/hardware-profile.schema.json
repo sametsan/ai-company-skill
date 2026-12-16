@@ -1,0 +1,17 @@
+{
+ "$schema":"https://json-schema.org/draft/2020-12/schema",
+ "description":"Normalized profile for manual discovery or Windows script; unknown fields may be null.",
+ "type":"object",
+ "required":["schema_version","os","cpu","ram_bytes","gpu"],
+ "properties":{
+  "schema_version":{"const":"1.0"},
+  "os":{"type":["object","string"]},
+  "cpu":{"type":["array","object","string","null"]},
+  "ram_bytes":{"type":["integer","null"],"minimum":0},
+  "available_ram_bytes":{"type":["integer","null"],"minimum":0},
+  "gpu":{"type":["array","object","null"]},
+  "nvidia_csv":{"type":["array","null"]},
+  "disks":{"type":["array","null"]},
+  "ollama":{"type":["object","null"]}
+ }
+}

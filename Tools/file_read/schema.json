@@ -1,0 +1,17 @@
+ {
+    "type": "function",
+    "function": {
+        "name": "file_read",
+        "description": "Dosya içerğini okur",
+        "parameters": {
+            "type": "object",
+            "properties": {
+                "dosya_yolu": {
+                    "type": "string",
+                    "description": "Dosya adresi"
+                }
+            },
+            "required": ["dosya_yolu"]
+        }
+    }
+}

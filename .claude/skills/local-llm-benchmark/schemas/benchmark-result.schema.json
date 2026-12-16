@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": ["schema_version","created_at","host","config","models","results"],
+  "properties": {
+    "schema_version":{"const":"1.0"},
+    "created_at":{"type":"string"},
+    "host":{"type":"object"},
+    "config":{"type":"object","required":["contexts","prompt_id","warm_runs"]},
+    "models":{"type":"array","items":{"type":"object","required":["name","digest","max_context"]}},
+    "results":{"type":"array","items":{"type":"object","required":["model","requested_context","status","runs"],"properties":{
+      "model":{"type":"string"},
+      "requested_context":{"type":"integer"},
+      "status":{"enum":["ok","error","skipped"]},
+      "runs":{"type":"array","items":{"type":"object","required":["phase","actual_context","decode_rate","eval_count","gpu_placement_percent","samples"],"properties":{
+        "phase":{"enum":["cold","warm"]},
+        "actual_context":{"type":["integer","null"]},
+        "decode_rate":{"type":["number","null"]},
+        "eval_count":{"type":["integer","null"]},
+        "gpu_placement_percent":{"type":["number","null"],"minimum":0,"maximum":100},
+        "samples":{"type":"array"}
+      }}}
+    }}}
+  }
+}

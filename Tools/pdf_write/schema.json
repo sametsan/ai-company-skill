@@ -1,0 +1,25 @@
+{
+    "type": "function",
+    "function": {
+        "name": "pdf_write",
+        "description": "Verilen metni ve isteğe bağlı başlığı yerel bir PDF dosyasına yazar ve kaydeder.",
+        "parameters": {
+            "type": "object",
+            "properties": {
+                "dosya_yolu": {
+                    "type": "string",
+                    "description": "Oluşturulacak veya yazılacak PDF dosyasının yolu (örnek: Muhasebe/ozet.pdf veya tmp/cikti.pdf)."
+                },
+                "icerik": {
+                    "type": "string",
+                    "description": "PDF içine yazılacak metin içeriği."
+                },
+                "baslik": {
+                    "type": "string",
+                    "description": "PDF sayfa üstünde görünecek isteğe bağlı başlık."
+                }
+            },
+            "required": ["dosya_yolu", "icerik"]
+        }
+    }
+}

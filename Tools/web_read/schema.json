@@ -1,0 +1,14 @@
+{
+    "type": "function",
+    "function": {
+        "name": "web_read",
+        "description": "Verilen URL'deki web sayfasının metnini okur.",
+        "parameters": {
+            "type": "object",
+            "properties": {
+                "url": {"type": "string", "description": "Sayfa adresi (https://...)"}
+            },
+            "required": ["url"]
+        }
+    }
+}

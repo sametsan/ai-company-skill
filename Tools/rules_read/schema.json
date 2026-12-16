@@ -1,0 +1,17 @@
+{
+    "type": "function",
+    "function": {
+        "name": "rules_read",
+        "description": "Belirtilen departmanın özel kurallarını veya tüm departmanların kurallarını okur.",
+        "parameters": {
+            "type": "object",
+            "properties": {
+                "department_name": {
+                    "type": "string",
+                    "description": "Departman adı (boş bırakılırsa tüm departmanları getirir)."
+                }
+            },
+            "required": []
+        }
+    }
+}

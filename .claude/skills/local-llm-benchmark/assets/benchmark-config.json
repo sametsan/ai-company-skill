@@ -1,0 +1,1 @@
+{"contexts":[4096,8192,16384,24576,32768],"temperature":0,"num_predict":512,"warm_runs":3,"thinking":"disabled_when_supported","stop_after_offload":true,"min_free_gib":20}

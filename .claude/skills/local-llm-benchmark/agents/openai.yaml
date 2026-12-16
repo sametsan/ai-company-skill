@@ -1,0 +1,14 @@
+interface:
+  display_name: Local LLM Benchmark
+  short_description: Benchmark local LLM speed, memory and context
+  default_prompt: Use $local-llm-benchmark to assess my hardware and benchmark my
+    local Ollama models.
+  icon_small: assets/icon.svg
+  icon_large: assets/icon.svg
+policy:
+  products:
+  - chatgpt
+  - codex
+  - api
+  - atlas
+  allow_implicit_invocation: true
